@@ -45,7 +45,7 @@ public class SkinColorChanger extends JPanel{
         };
 
         int[] selectedSkin = {0};
-        int skinColor = 0;
+
         BufferedImage bd = ImageIO.read(new File("pics/Body.png"));
         BufferedImage bdColor = changeSkinColor(bd, skinColors[selectedSkin[0]]);
         int bodyW = 39;
