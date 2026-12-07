@@ -21,6 +21,7 @@ public class SaveButton extends  JPanel{
 
 
             this.setLayout(null);
+            this.setOpaque(false);
 
             int frameW = 1200;
             int frameH = 800;
@@ -61,10 +62,19 @@ public class SaveButton extends  JPanel{
             saveButton.setBounds(0, 0, ButtonW * 2, ButtonH * 2);
             saveText.setBounds(0, - 5, ButtonW * 2, ButtonH * 2);
 
+            JLabel savedNot = new JLabel("Character Saved!");
+            savedNot.setFont(Silkscreen);
+            savedNot.setForeground(Color.WHITE);
+            savedNot.setHorizontalAlignment(SwingConstants.CENTER);
+            savedNot.setVerticalAlignment(SwingConstants.CENTER);
+            savedNot.setBounds(0, -100, ButtonW * 2, ButtonH * 2);
+            savedNot.setVisible(false);
+
             saveButton.addActionListener(e -> {
 
                 saveButton.setIcon(saveButScaledP);
-                saveText.setBounds(0, 0, ButtonW * 2, ButtonH * 2);
+                savedNot.setBounds(850, 20, 340, 60);
+                savedNot.setVisible(true);
 
 
                 Timer pressDelay = new Timer(150, pressWait -> {
@@ -73,12 +83,22 @@ public class SaveButton extends  JPanel{
                     saveButton.setIcon(backButScaled);
                     saveText.setBounds(0,  - 5, ButtonW * 2, ButtonH * 2);
 
+
                     // Wait another moment before changing screens
                     Timer returnDelay = new Timer(100, returnWait -> {
                         if (saveAction != null) {
                             saveAction.run();
                         }
-                        
+                        savedNot.setVisible(true);
+
+                        Timer messageDelay = new Timer(2000, messageWait -> {
+                            savedNot.setVisible(false);
+                        });
+
+                        messageDelay.setRepeats(false);
+                        messageDelay.start();
+
+
                     });
 
                     returnDelay.setRepeats(false);
@@ -92,6 +112,8 @@ public class SaveButton extends  JPanel{
             });
 
             //add to frame
+            this.add(savedNot);
+
             this.add(saveText);
             this.add(saveButton);
 
