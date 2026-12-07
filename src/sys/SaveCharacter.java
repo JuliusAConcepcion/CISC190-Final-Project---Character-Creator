@@ -1,6 +1,5 @@
-package sys;
 
-import gui.CreateCharacter;
+package sys;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -14,13 +13,13 @@ public class SaveCharacter {
         // Create saves folder
         File savesFolder = new File("saves");
 
-        characterName = CreateCharacter.getCurrentName();
 
-        File outputFile = new File(savesFolder, characterName + ".png");
+        String name = characterName.trim().replaceAll("[\\\\/:*?\"<>|]", "_");
+
+        File outputFile = new File(savesFolder, name + ".png");
 
         ImageIO.write(characterImage, "png", outputFile);
 
         return outputFile;
-
     }
 }

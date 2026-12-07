@@ -8,6 +8,11 @@ import java.io.IOException;
 public class SaveButton extends  JPanel{
 
     private JFrame frame;
+    private Runnable saveAction;
+
+    public void setSaveAction(Runnable saveAction) {
+        this.saveAction = saveAction;
+    }
 
     public SaveButton(JFrame frame)
             throws IOException, FontFormatException {
@@ -70,8 +75,10 @@ public class SaveButton extends  JPanel{
 
                     // Wait another moment before changing screens
                     Timer returnDelay = new Timer(100, returnWait -> {
-
-
+                        if (saveAction != null) {
+                            saveAction.run();
+                        }
+                        
                     });
 
                     returnDelay.setRepeats(false);

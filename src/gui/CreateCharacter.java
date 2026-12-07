@@ -156,6 +156,31 @@ public class CreateCharacter extends  JPanel{
         SaveButton save = new SaveButton(this.frame);
         save.setBounds((frameW - ButtonW * 2) - 50, frameH - 150, ButtonW * 2, ButtonH * 2);
         save.setOpaque(false);
+        save.setSaveAction(() -> {
+
+            try {
+
+                BufferedImage body = skinChanger.getCurrentBody();
+                BufferedImage hair = hairChanger.getCurrentHair();
+                BufferedImage eyes = eyeChanger.getCurrentEyes();
+
+                BufferedImage combined = new BufferedImage(body.getWidth(), body.getHeight(), BufferedImage.TYPE_INT_ARGB);
+
+                Graphics2D g2 = combined.createGraphics();
+
+                g2.drawImage(body, 0, 0, null);
+                g2.drawImage(hair, 0, 0, null);
+                g2.drawImage(eyes, 0, 0, null);
+
+                g2.dispose();
+
+                sys.SaveCharacter.saveImage(combined, name);
+
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+
+        });
 
         this.add(askName);
 
@@ -174,7 +199,5 @@ public class CreateCharacter extends  JPanel{
         this.setVisible(true);
 
     }
-    public static String getCurrentName(){
-        return name;
-    }
+
 }
