@@ -45,7 +45,7 @@ public class HairChanger extends JPanel{
         Image hScale = h.getImage().getScaledInstance(hairW * 15, hairH * 15, Image.SCALE_SMOOTH);
         ImageIcon hScaled = new ImageIcon(hScale);
         JLabel hair = new JLabel(hScaled);
-        hair.setBounds((frameW / 2) - ((hairW * 20) / 2) + 5, (frameH / 2) - ((hairH * 15) / 2), hairW * 15, hairH * 15);
+        hair.setBounds((frameW / 2) - ((hairW * 15) / 2) + 5, (frameH / 2) - ((hairH * 15) / 2), hairW * 15, hairH * 15);
 
         //Left Arrow
         JButton hLeftArrow = new JButton("<");

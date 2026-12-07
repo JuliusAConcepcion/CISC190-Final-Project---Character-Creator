@@ -53,7 +53,7 @@ public class SkinColorChanger extends JPanel{
         Image bdScale = bdColor.getScaledInstance(bodyW * 15, bodyH * 15, Image.SCALE_SMOOTH);
         ImageIcon bdScaled = new ImageIcon(bdScale);
         JLabel body = new JLabel(bdScaled);
-        body.setBounds((frameW / 2) - ((bodyW * 20) / 2) + 5, (frameH / 2) - ((bodyH * 15) / 2), bodyW * 15, bodyH * 15);
+        body.setBounds((frameW / 2) - ((bodyW * 15) / 2) + 5, (frameH / 2) - ((bodyH * 15) / 2), bodyW * 15, bodyH * 15);
 
         //Left Arrow
         JButton bdLeftArrow = new JButton("<");
