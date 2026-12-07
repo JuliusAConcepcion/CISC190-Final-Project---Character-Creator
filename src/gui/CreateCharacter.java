@@ -9,6 +9,7 @@ import java.io.IOException;
 import static gui.Recolor.changeSkinColor;
 
 public class CreateCharacter extends  JPanel{
+    String name = "";
 
     private JFrame frame;
 
@@ -117,7 +118,7 @@ public class CreateCharacter extends  JPanel{
                 // Wait another moment before changing screens
                 Timer returnDelay = new Timer(100, returnWait -> {
 
-                    String name = nameIn.getText();
+                    name = nameIn.getText();
                     playerName.setText(name);
                     playerName.setVisible(true);
 
@@ -172,5 +173,8 @@ public class CreateCharacter extends  JPanel{
 
         this.setVisible(true);
 
+    }
+    public static String getCurrentName(){
+        return name;
     }
 }

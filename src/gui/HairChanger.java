@@ -4,8 +4,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 
 public class HairChanger extends JPanel{
+    private BufferedImage currentHair;
     private JFrame frame;
     public HairChanger(JFrame frame) throws IOException, FontFormatException {
 
@@ -38,6 +41,7 @@ public class HairChanger extends JPanel{
         int[] selectedHair = {0};
 
         ImageIcon h = hairs[selectedHair[0]];
+        currentHair = loadHair(selectedHair[0]);
 //        BufferedImage h = ImageIO.read(new File("pics/Body.png"));
 //        BufferedImage bdColor = changeSkinColor(h, hairs[selectedHair[0]]);
         int hairW = 39;
@@ -76,6 +80,7 @@ public class HairChanger extends JPanel{
                         selectedHair[0] = hairs.length - 1;
                     }
 //                    BufferedImage newBd = changeSkinColor(h, hairs[selectedHair[0]]);
+                    currentHair = loadHair(selectedHair[0]);
 
                     Image scaledHair = hairs[selectedHair[0]].getImage().getScaledInstance(hairW * 15, hairH * 15, Image.SCALE_SMOOTH);
 
@@ -122,6 +127,7 @@ public class HairChanger extends JPanel{
                         selectedHair[0] = 0;
                     }
 //                    BufferedImage newBd = changeSkinColor(h, hairs[selectedHair[0]]);
+                    currentHair = loadHair(selectedHair[0]);
 
                     Image scaledHair = hairs[selectedHair[0]].getImage().getScaledInstance(hairW * 15, hairH * 15, Image.SCALE_SMOOTH);
 
@@ -143,5 +149,27 @@ public class HairChanger extends JPanel{
         this.add(hLeftArrow);
         this.add(hRightArrow);
 
+    }
+    private BufferedImage loadHair(int index) {
+        try {
+            return ImageIO.read(new File(
+                    "pics/hair/" + new String[]{
+                            "NoHair.png",
+                            "BuzzedHair.png",
+                            "LongHair.png",
+                            "MowhawkHair.png",
+                            "PotentialHair.png",
+                            "TiedUpHair.png",
+                            "VegetaHair.png"
+                    }[index]
+            ));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public BufferedImage getCurrentHair() {
+        return currentHair;
     }
 }

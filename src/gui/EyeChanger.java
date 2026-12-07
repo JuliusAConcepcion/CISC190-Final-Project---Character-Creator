@@ -1,11 +1,14 @@
 package gui;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
 public class EyeChanger extends JPanel{
+    private BufferedImage currentEyes;
     private JFrame frame;
     public EyeChanger(JFrame frame) throws IOException, FontFormatException {
 
@@ -42,6 +45,7 @@ public class EyeChanger extends JPanel{
         int eyeW = 39;
         int eyeH = 61;
         Image eScale = e.getImage().getScaledInstance(eyeW * 15, eyeH * 15, Image.SCALE_SMOOTH);
+        currentEyes = loadEyes(selectedEyes[0]);
         ImageIcon eScaled = new ImageIcon(eScale);
         JLabel eye = new JLabel(eScaled);
         eye.setBounds((frameW / 2) - ((eyeW * 15) / 2) + 5, (frameH / 2) - ((eyeH * 15) / 2), eyeW * 15, eyeH * 15);
@@ -74,6 +78,7 @@ public class EyeChanger extends JPanel{
                     if (selectedEyes[0] < 0) {
                         selectedEyes[0] = eyes.length - 1;
                     }
+                    currentEyes = loadEyes(selectedEyes[0]);
 //                    BufferedImage newBd = changeSkinColor(h, hairs[selectedHair[0]]);
 
                     Image scaledHair = eyes[selectedEyes[0]].getImage().getScaledInstance(eyeW * 15, eyeH * 15, Image.SCALE_SMOOTH);
@@ -120,6 +125,7 @@ public class EyeChanger extends JPanel{
                     if (selectedEyes[0] >= eyes.length) {
                         selectedEyes[0] = 0;
                     }
+                    currentEyes = loadEyes(selectedEyes[0]);
 //                    BufferedImage newBd = changeSkinColor(h, hairs[selectedHair[0]]);
 
                     Image scaledHair = eyes[selectedEyes[0]].getImage().getScaledInstance(eyeW * 15, eyeH * 15, Image.SCALE_SMOOTH);
@@ -142,5 +148,26 @@ public class EyeChanger extends JPanel{
         this.add(eLeftArrow);
         this.add(eRightArrow);
 
+    }
+    private BufferedImage loadEyes(int index) {
+        try {
+            return ImageIO.read(new File(
+                    "pics/eyes/" + new String[]{
+                            "NoEyes.png",
+                            "AngryEyes.png",
+                            "HappyEyes.png",
+                            "LazyEyes.png",
+                            "SurprisedEyes.png",
+                            "WorriedEyes.png"
+                    }[index]
+            ));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public BufferedImage getCurrentEyes() {
+        return currentEyes;
     }
 }

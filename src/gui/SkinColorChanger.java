@@ -10,6 +10,7 @@ import java.io.IOException;
 import static gui.Recolor.changeSkinColor;
 
 public class SkinColorChanger extends JPanel{
+    private BufferedImage currentBody;
     private JFrame frame;
     public SkinColorChanger(JFrame frame) throws IOException, FontFormatException {
 
@@ -48,6 +49,8 @@ public class SkinColorChanger extends JPanel{
 
         BufferedImage bd = ImageIO.read(new File("pics/Body.png"));
         BufferedImage bdColor = changeSkinColor(bd, skinColors[selectedSkin[0]]);
+        currentBody = bdColor;
+
         int bodyW = 39;
         int bodyH = 61;
         Image bdScale = bdColor.getScaledInstance(bodyW * 15, bodyH * 15, Image.SCALE_SMOOTH);
@@ -84,6 +87,7 @@ public class SkinColorChanger extends JPanel{
                         selectedSkin[0] = skinColors.length - 1;
                     }
                     BufferedImage newBd = changeSkinColor(bd, skinColors[selectedSkin[0]]);
+                    currentBody = newBd;
 
                     Image scaledBody = newBd.getScaledInstance(bodyW * 15, bodyH * 15, Image.SCALE_SMOOTH);
 
@@ -137,6 +141,7 @@ public class SkinColorChanger extends JPanel{
                         selectedSkin[0] = 0;
                     }
                     BufferedImage newBd = changeSkinColor(bd, skinColors[selectedSkin[0]]);
+                    currentBody = newBd;
 
                     Image scaledBody = newBd.getScaledInstance(bodyW * 15, bodyH * 15, Image.SCALE_SMOOTH);
 
@@ -159,4 +164,9 @@ public class SkinColorChanger extends JPanel{
         this.add(bdRightArrow);
 
     }
+    public BufferedImage getCurrentBody() {
+        return currentBody;
+
+    }
+
 }
