@@ -50,10 +50,10 @@ public class SkinColorChanger extends JPanel{
         BufferedImage bdColor = changeSkinColor(bd, skinColors[selectedSkin[0]]);
         int bodyW = 39;
         int bodyH = 61;
-        Image bdScale = bdColor.getScaledInstance(bodyW * 20, bodyH * 20, Image.SCALE_SMOOTH);
+        Image bdScale = bdColor.getScaledInstance(bodyW * 15, bodyH * 15, Image.SCALE_SMOOTH);
         ImageIcon bdScaled = new ImageIcon(bdScale);
         JLabel body = new JLabel(bdScaled);
-        body.setBounds((frameW / 2) - ((bodyW * 20) / 2) + 5, (frameH / 2) - ((bodyH * 20) / 2), bodyW * 20, bodyH * 20);
+        body.setBounds((frameW / 2) - ((bodyW * 20) / 2) + 5, (frameH / 2) - ((bodyH * 15) / 2), bodyW * 15, bodyH * 15);
 
         //Left Arrow
         JButton bdLeftArrow = new JButton("<");
@@ -85,7 +85,7 @@ public class SkinColorChanger extends JPanel{
                     }
                     BufferedImage newBd = changeSkinColor(bd, skinColors[selectedSkin[0]]);
 
-                    Image scaledBody = newBd.getScaledInstance(bodyW * 20, bodyH * 20, Image.SCALE_SMOOTH);
+                    Image scaledBody = newBd.getScaledInstance(bodyW * 15, bodyH * 15, Image.SCALE_SMOOTH);
 
                     body.setIcon(new ImageIcon(scaledBody));
                     this.repaint();
@@ -138,7 +138,7 @@ public class SkinColorChanger extends JPanel{
                     }
                     BufferedImage newBd = changeSkinColor(bd, skinColors[selectedSkin[0]]);
 
-                    Image scaledBody = newBd.getScaledInstance(bodyW * 20, bodyH * 20, Image.SCALE_SMOOTH);
+                    Image scaledBody = newBd.getScaledInstance(bodyW * 15, bodyH * 15, Image.SCALE_SMOOTH);
 
                     body.setIcon(new ImageIcon(scaledBody));
                     this.repaint();

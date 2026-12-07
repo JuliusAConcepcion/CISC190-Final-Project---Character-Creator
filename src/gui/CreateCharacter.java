@@ -94,7 +94,7 @@ public class CreateCharacter extends  JPanel{
 
         //hairChanger
         HairChanger hairChanger = new HairChanger(this.frame);
-        hairChanger.setBounds(0,midFrameH - 350,frameW,frameH);
+        hairChanger.setBounds(0,0,frameW,frameH);
         hairChanger.setVisible(false);
 
         doneButton.addActionListener(e -> {
@@ -123,7 +123,7 @@ public class CreateCharacter extends  JPanel{
 
 
                     skinChanger.setVisible(true);
-                    hairChanger.setVisible(false);
+                    hairChanger.setVisible(true);
 
                     this.revalidate();
                     this.repaint();
@@ -150,11 +150,13 @@ public class CreateCharacter extends  JPanel{
         save.setBounds((frameW - ButtonW * 2) - 50, frameH - 150, ButtonW * 2, ButtonH * 2);
         save.setOpaque(false);
 
+        this.add(askName);
 
+        this.add(hairChanger);
         this.add(skinChanger);
+
         this.add(back);
         this.add(save);
-        this.add(askName);
         this.add(nameIn);
         this.add(doneText);
         this.add(doneButton);

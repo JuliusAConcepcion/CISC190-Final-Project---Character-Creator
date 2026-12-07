@@ -42,31 +42,31 @@ public class HairChanger extends JPanel{
 //        BufferedImage bdColor = changeSkinColor(h, hairs[selectedHair[0]]);
         int hairW = 39;
         int hairH = 61;
-        Image hScale = h.getImage().getScaledInstance(hairW * 20, hairH * 20, Image.SCALE_SMOOTH);
+        Image hScale = h.getImage().getScaledInstance(hairW * 15, hairH * 15, Image.SCALE_SMOOTH);
         ImageIcon hScaled = new ImageIcon(hScale);
         JLabel hair = new JLabel(hScaled);
-        hair.setBounds((frameW / 2) - ((hairW * 20) / 2) + 5, (frameH / 2) - ((hairH * 20) / 2), hairW * 20, hairH * 20);
+        hair.setBounds((frameW / 2) - ((hairW * 20) / 2) + 5, (frameH / 2) - ((hairH * 15) / 2), hairW * 15, hairH * 15);
 
         //Left Arrow
         JButton hLeftArrow = new JButton("<");
         hLeftArrow.setFont(Silkscreen);
         hLeftArrow.setForeground(Color.WHITE);
-//        {
-//            hLeftArrow.setBorderPainted(false);      // Removes the border
-//            hLeftArrow.setContentAreaFilled(false);  // Removes the grey background fill
-//            hLeftArrow.setFocusPainted(false);       // Removes the focus ring when clicked
-//            hLeftArrow.setOpaque(false);             // Makes the button background transparent
-//        }
-        hLeftArrow.setBounds((frameW / 2) - 300, (frameH / 2) - 350, 100, 100);
+        {
+            hLeftArrow.setBorderPainted(false);      // Removes the border
+            hLeftArrow.setContentAreaFilled(false);  // Removes the grey background fill
+            hLeftArrow.setFocusPainted(false);       // Removes the focus ring when clicked
+            hLeftArrow.setOpaque(false);             // Makes the button background transparent
+        }
+        hLeftArrow.setBounds((frameW / 2) - 300, (frameH / 2) - 250, 100, 100);
 
         hLeftArrow.addActionListener(raClicked -> {
             hLeftArrow.setForeground(Color.gray);
-            hLeftArrow.setBounds((frameW / 2) - 300, ((frameH / 2) + 5) - 350, 100, 100);
+            hLeftArrow.setBounds((frameW / 2) - 300, ((frameH / 2) + 5) - 250, 100, 100);
 
             Timer pressDelay = new Timer(150, pressWait -> {
 
                 hLeftArrow.setForeground(Color.white);
-                hLeftArrow.setBounds((frameW / 2) - 300, (frameH / 2) - 350, 100, 100);
+                hLeftArrow.setBounds((frameW / 2) - 300, (frameH / 2) - 250, 100, 100);
 
                 Timer returnDelay = new Timer(100, returnWait -> {
                     selectedHair[0]--;
@@ -77,7 +77,7 @@ public class HairChanger extends JPanel{
                     }
 //                    BufferedImage newBd = changeSkinColor(h, hairs[selectedHair[0]]);
 
-                    Image scaledHair = hairs[selectedHair[0]].getImage().getScaledInstance(hairW * 20, hairH * 20, Image.SCALE_SMOOTH);
+                    Image scaledHair = hairs[selectedHair[0]].getImage().getScaledInstance(hairW * 15, hairH * 15, Image.SCALE_SMOOTH);
 
                     hair.setIcon(new ImageIcon(scaledHair));
                     this.repaint();
@@ -95,24 +95,24 @@ public class HairChanger extends JPanel{
         JButton hRightArrow = new JButton(">");
         hRightArrow.setFont(Silkscreen);
         hRightArrow.setForeground(Color.WHITE);
-//        {
-//            hRightArrow.setBorderPainted(false);      // Removes the border
-//            hRightArrow.setContentAreaFilled(false);  // Removes the grey background fill
-//            hRightArrow.setFocusPainted(false);       // Removes the focus ring when clicked
-//            hRightArrow.setOpaque(false);             // Makes the button background transparent
-//        }
-        hRightArrow.setBounds((frameW / 2) + 200, (frameH / 2)- 350, 100, 100);
+        {
+            hRightArrow.setBorderPainted(false);      // Removes the border
+            hRightArrow.setContentAreaFilled(false);  // Removes the grey background fill
+            hRightArrow.setFocusPainted(false);       // Removes the focus ring when clicked
+            hRightArrow.setOpaque(false);             // Makes the button background transparent
+        }
+        hRightArrow.setBounds((frameW / 2) + 200, (frameH / 2)- 250, 100, 100);
 
         hRightArrow.addActionListener(raClicked ->
            {
             hRightArrow.setForeground(Color.gray);
-            hRightArrow.setBounds((frameW / 2) + 200, ((frameH / 2) + 5)- 350, 100, 100);
+            hRightArrow.setBounds((frameW / 2) + 200, ((frameH / 2) + 5)- 250, 100, 100);
 
             Timer pressDelay = new Timer(150, pressWait -> {
 
                 hRightArrow.setForeground(Color.white);
 
-                hRightArrow.setBounds((frameW / 2) + 200, (frameH / 2)- 350, 100, 100);
+                hRightArrow.setBounds((frameW / 2) + 200, (frameH / 2)- 250, 100, 100);
 
                 Timer returnDelay = new Timer(100, returnWait -> {
                     selectedHair[0]++;
@@ -123,7 +123,7 @@ public class HairChanger extends JPanel{
                     }
 //                    BufferedImage newBd = changeSkinColor(h, hairs[selectedHair[0]]);
 
-                    Image scaledHair = hairs[selectedHair[0]].getImage().getScaledInstance(hairW * 20, hairH * 20, Image.SCALE_SMOOTH);
+                    Image scaledHair = hairs[selectedHair[0]].getImage().getScaledInstance(hairW * 15, hairH * 15, Image.SCALE_SMOOTH);
 
                     hair.setIcon(new ImageIcon(scaledHair));
                     this.repaint();
