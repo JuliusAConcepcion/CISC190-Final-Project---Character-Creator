@@ -115,7 +115,7 @@ public class CreateCharacter extends  JPanel{
                 doneButton.setIcon(doneButScaled);
                 doneText.setBounds(midFrameW - ButtonW, 300 - 5, ButtonW * 2, ButtonH * 2);
 
-                // Wait another moment before changing screens
+                // Wait before changing screens
                 Timer returnDelay = new Timer(100, returnWait -> {
 
                     name = nameIn.getText();

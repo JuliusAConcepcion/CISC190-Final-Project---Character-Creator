@@ -22,4 +22,18 @@ public class SaveCharacter {
 
         return outputFile;
     }
+    public static String[] getSavedCharacters() {
+        File folder = new File("saves");
+        File[] files = folder.listFiles();
+
+        if (files == null) return new String[0];
+
+        String[] names = new String[files.length];
+
+        for (int i = 0; i < files.length; i++) {
+            names[i] = files[i].getName().replace(".png", "");
+        }
+
+        return names;
+    }
 }
