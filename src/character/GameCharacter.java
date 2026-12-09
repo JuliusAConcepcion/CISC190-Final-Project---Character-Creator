@@ -10,5 +10,9 @@ public class GameCharacter {
     int mana;
     int speed;
 
+    public GameCharacter(String CharacterName){
+
+
+    }
 
 }

@@ -41,23 +41,17 @@ public class Recolor {
                         null
                 );
 
-                // Preserve original shading
+                //keep og shading
                 float shading = originalHSB[2];
 
-                // Keep dark colors visible
-                float brightness = targetHSB[2] *
-                        (0.55f + shading * 0.45f);
+                //Keep dark colors
+                float brightness = targetHSB[2] * (0.55f + shading * 0.45f);
 
-                int newRGB = Color.HSBtoRGB(
-                        targetHSB[0],
-                        targetHSB[1],
-                        brightness
-                );
+                int newRGB = Color.HSBtoRGB(targetHSB[0], targetHSB[1], brightness);
 
                 int alpha = originalColor.getAlpha();
 
-                int finalPixel = (alpha << 24) |
-                        (newRGB & 0x00FFFFFF);
+                int finalPixel = (alpha << 24) | (newRGB & 0x00FFFFFF);
 
                 result.setRGB(x, y, finalPixel);
             }

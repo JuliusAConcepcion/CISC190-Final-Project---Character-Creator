@@ -13,7 +13,6 @@ public class SaveCharacter {
         // Create saves folder
         File savesFolder = new File("saves");
 
-
         String name = characterName.trim().replaceAll("[\\\\/:*?\"<>|]", "_");
 
         File outputFile = new File(savesFolder, name + ".png");
