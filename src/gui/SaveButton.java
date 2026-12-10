@@ -59,21 +59,21 @@ public class SaveButton extends  JPanel{
                 saveButton.setOpaque(false);             // Makes the button background transparent
                 this.setBorder(null);
             }
-            saveButton.setBounds(0, 0, ButtonW * 2, ButtonH * 2);
-            saveText.setBounds(0, - 5, ButtonW * 2, ButtonH * 2);
+            saveButton.setBounds(frameW - ButtonW * 2 - 50, frameH - 150, ButtonW * 2, ButtonH * 2);
+            saveText.setBounds(frameW - ButtonW * 2 - 50, frameH - 155, ButtonW * 2, ButtonH * 2);
 
             JLabel savedNot = new JLabel("Character Saved!");
-            savedNot.setFont(Silkscreen);
+            savedNot.setFont(Silkscreen.deriveFont(18f));
             savedNot.setForeground(Color.WHITE);
             savedNot.setHorizontalAlignment(SwingConstants.CENTER);
             savedNot.setVerticalAlignment(SwingConstants.CENTER);
-            savedNot.setBounds(0, 0, ButtonW * 2, ButtonH * 2);
+            savedNot.setBounds(frameW - 400, 20, 400, 60);
             savedNot.setVisible(false);
 
             saveButton.addActionListener(e -> {
 
                 saveButton.setIcon(saveButScaledP);
-                savedNot.setBounds(frameW - ButtonW, 20, 340, 60);
+                saveText.setBounds(frameW - ButtonW * 2 - 50, (frameH - 155) + 5, ButtonW * 2, ButtonH * 2);
                 savedNot.setVisible(true);
 
 
@@ -81,7 +81,7 @@ public class SaveButton extends  JPanel{
 
                     // Spring button back up
                     saveButton.setIcon(backButScaled);
-                    saveText.setBounds(0,  - 5, ButtonW * 2, ButtonH * 2);
+                    saveText.setBounds(frameW - ButtonW * 2 - 50, (frameH - 155), ButtonW * 2, ButtonH * 2);
 
 
                     // Wait another moment before changing screens

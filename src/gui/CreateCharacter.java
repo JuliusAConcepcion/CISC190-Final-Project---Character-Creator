@@ -57,11 +57,12 @@ public class CreateCharacter extends  JPanel{
 
         //Sets playerName
         JLabel playerName = new JLabel();
-        playerName.setBounds(0,-50,frameW,200);
-        playerName.setFont(Silkscreen);
-        playerName.setForeground(Color.WHITE);
-        playerName.setHorizontalAlignment(SwingConstants.CENTER);
-        playerName.setVerticalAlignment(SwingConstants.CENTER);
+        playerName.setBounds(0,-50,frameW,200);{
+            playerName.setFont(Silkscreen);
+            playerName.setForeground(Color.WHITE);
+            playerName.setHorizontalAlignment(SwingConstants.CENTER);
+            playerName.setVerticalAlignment(SwingConstants.CENTER);
+        }
 
         //Done Button
         ImageIcon doneBut = new ImageIcon("pics/Button.png");
@@ -69,11 +70,12 @@ public class CreateCharacter extends  JPanel{
         int ButtonH = 28;
         Image doneButScale = doneBut.getImage().getScaledInstance(ButtonW * 2, ButtonH * 2, Image.SCALE_SMOOTH);
         ImageIcon doneButScaled = new ImageIcon(doneButScale);
-        JLabel doneText = new JLabel("Done");
-        doneText.setFont(Silkscreen);
-        doneText.setForeground(Color.WHITE);
-        doneText.setHorizontalAlignment(SwingConstants.CENTER);
-        doneText.setVerticalAlignment(SwingConstants.CENTER);
+        JLabel doneText = new JLabel("Done");{
+            doneText.setFont(Silkscreen);
+            doneText.setForeground(Color.WHITE);
+            doneText.setHorizontalAlignment(SwingConstants.CENTER);
+            doneText.setVerticalAlignment(SwingConstants.CENTER);
+        }
 
 
         //ButtonPressed
@@ -320,9 +322,12 @@ public class CreateCharacter extends  JPanel{
 
         //saveButton
         SaveButton save = new SaveButton(this.frame);
-        save.setBounds((frameW - ButtonW * 2) - 50, frameH - 150, ButtonW * 2, ButtonH * 2);
+        save.setBounds(0, 0, frameW, frameH);
         save.setOpaque(false);
         save.setVisible(false);
+
+        //Choose Role
+
 
         save.setSaveAction(() -> {
 
@@ -343,9 +348,10 @@ public class CreateCharacter extends  JPanel{
                 g2.dispose();
 
                 sys.SaveCharacter.saveImage(combined, name);
+                sys.SaveCharacter.saveStats(name,character);
 
             } catch (IOException ex) {
-                ex.printStackTrace();
+                System.out.println("Save Error");
             }
 
         });

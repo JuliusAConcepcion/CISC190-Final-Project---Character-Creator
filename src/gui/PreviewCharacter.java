@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.util.Scanner;
 
 public class PreviewCharacter extends JPanel {
 
@@ -81,6 +82,17 @@ public class PreviewCharacter extends JPanel {
         JLabel characterPreview = new JLabel();
         characterPreview.setBounds((midFrameW / 2) + 5, 0, frameW, frameH);
 
+        JTextArea characterStats = new JTextArea();
+        characterStats.setBounds(40, midFrameH - 100, 300, 200);{
+            characterStats.setFont(Silkscreen.deriveFont(20f));
+            characterStats.setForeground(Color.WHITE);
+            characterStats.setOpaque(false);
+            characterStats.setEditable(false);
+            characterStats.setLineWrap(false);
+            characterStats.setVisible(false);
+        }
+
+
         doneButton.addActionListener(e -> {
 
             doneButton.setIcon(doneButScaledP);
@@ -107,7 +119,23 @@ public class PreviewCharacter extends JPanel {
                         ImageIcon ch = new ImageIcon("saves/" + name + ".png");
                         Image chScaled = ch.getImage().getScaledInstance(bodyW * 15, bodyH * 15, Image.SCALE_SMOOTH);
 
+                        try{
+                            Scanner sc = new Scanner(new File("saves/" + name + ".txt"));
+
+                            int counter = 0;
+                            String stats = "";
+                            while(sc.hasNextLine()){
+                                stats += sc.nextLine() + "\n";
+                            }
+                            characterStats.setText(stats);
+                            sc.close();
+
+                        }catch(IOException ex){
+                            JOptionPane.showMessageDialog(this, "Could not load character stats!");
+                        }
+
                         characterPreview.setIcon(new ImageIcon(chScaled));
+                        characterStats.setVisible(true);
                     }
 
                     this.revalidate();
@@ -133,6 +161,7 @@ public class PreviewCharacter extends JPanel {
         this.add(askCh);
 
         this.add(characterPreview);
+        this.add(characterStats);
 
         this.add(characterDropdown);
         this.add(doneText);

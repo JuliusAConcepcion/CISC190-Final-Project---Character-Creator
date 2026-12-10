@@ -12,6 +12,7 @@ public class GameCharacter {
 
     public GameCharacter(){
 
+        role = "N/A";
         health = 5;
         stamina = 5;
         dmg = 5;
