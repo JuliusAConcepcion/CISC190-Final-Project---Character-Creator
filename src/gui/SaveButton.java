@@ -67,13 +67,13 @@ public class SaveButton extends  JPanel{
             savedNot.setForeground(Color.WHITE);
             savedNot.setHorizontalAlignment(SwingConstants.CENTER);
             savedNot.setVerticalAlignment(SwingConstants.CENTER);
-            savedNot.setBounds(0, -100, ButtonW * 2, ButtonH * 2);
+            savedNot.setBounds(0, 0, ButtonW * 2, ButtonH * 2);
             savedNot.setVisible(false);
 
             saveButton.addActionListener(e -> {
 
                 saveButton.setIcon(saveButScaledP);
-                savedNot.setBounds(850, 20, 340, 60);
+                savedNot.setBounds(frameW - ButtonW, 20, 340, 60);
                 savedNot.setVisible(true);
 
 

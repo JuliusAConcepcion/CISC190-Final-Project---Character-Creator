@@ -1,4 +1,6 @@
 package gui;
+import character.GameCharacter;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
@@ -10,6 +12,7 @@ import static gui.Recolor.changeSkinColor;
 
 public class CreateCharacter extends  JPanel{
     String name = "";
+    GameCharacter character = new GameCharacter();
 
     private JFrame frame;
 
@@ -103,49 +106,212 @@ public class CreateCharacter extends  JPanel{
         eyeChanger.setBounds(0,0,frameW,frameH);
         eyeChanger.setVisible(false);
 
-        doneButton.addActionListener(e -> {
+        // Stats
+        int statYstart = 100;
+        int statButX = 125;
+        JLabel dmgL = new JLabel(    "Damage:  " + character.dmg);{
+            dmgL.setFont(Silkscreen.deriveFont(18f));
+            dmgL.setForeground(Color.WHITE);
+            dmgL.setBounds(10, statYstart+10, 300, 40);
+            dmgL.setVisible(false);
+        }
+        JButton dmgB = new JButton("+");{
+            dmgB.setFont(Silkscreen.deriveFont(18f));
+            dmgB.setForeground(Color.WHITE);
+            dmgB.setBounds(statButX+10, statYstart+10, 100, 40);
+            dmgB.setBorderPainted(false);      // Removes the border
+            dmgB.setContentAreaFilled(false);  // Removes the grey background fill
+            dmgB.setFocusPainted(false);       // Removes the focus ring when clicked
+            dmgB.setOpaque(false);
+            dmgB.setVisible(false);
+        }
+        JLabel healthL = new JLabel( "Health:   " + character.health);{
+            healthL.setFont(Silkscreen.deriveFont(18f));
+            healthL.setForeground(Color.WHITE);
+            healthL.setBounds(10, statYstart+50, 300, 40);
+            healthL.setVisible(false);
+        }
+        JButton healthB = new JButton("+");{
+            healthB.setFont(Silkscreen.deriveFont(18f));
+            healthB.setForeground(Color.WHITE);
+            healthB.setBounds(statButX+10, statYstart+50, 100, 40);
+            healthB.setBorderPainted(false);
+            healthB.setContentAreaFilled(false);
+            healthB.setFocusPainted(false);
+            healthB.setOpaque(false);
+            healthB.setVisible(false);
+        }
+        JLabel staminaL = new JLabel("Stamina: " + character.stamina);{
+            staminaL.setFont(Silkscreen.deriveFont(18f));
+            staminaL.setForeground(Color.WHITE);
+            staminaL.setBounds(10, statYstart+90, 300, 40);
+            staminaL.setVisible(false);
+        }
+        JButton staminaB = new JButton("+");{
+            staminaB.setFont(Silkscreen.deriveFont(18f));
+            staminaB.setForeground(Color.WHITE);
+            staminaB.setBounds(statButX+10, statYstart+90, 100, 40);
+            staminaB.setBorderPainted(false);
+            staminaB.setContentAreaFilled(false);
+            staminaB.setFocusPainted(false);
+            staminaB.setOpaque(false);
+            staminaB.setVisible(false);
+        }
+        JLabel manaL = new JLabel(   "Mana:     " + character.mana);{
+            manaL.setFont(Silkscreen.deriveFont(18f));
+            manaL.setForeground(Color.WHITE);
+            manaL.setBounds(10, statYstart+130, 300, 40);
+            manaL.setVisible(false);
+        }
+        JButton manaB = new JButton("+");{
+            manaB.setFont(Silkscreen.deriveFont(18f));
+            manaB.setForeground(Color.WHITE);
+            manaB.setBounds(statButX+10, statYstart+130, 100, 40);
+            manaB.setBorderPainted(false);
+            manaB.setContentAreaFilled(false);
+            manaB.setFocusPainted(false);
+            manaB.setOpaque(false);
+            manaB.setVisible(false);
+        }
+        JLabel speedL = new JLabel(  "Speed:    " + character.speed);{
+            speedL.setFont(Silkscreen.deriveFont(18f));
+            speedL.setForeground(Color.WHITE);
+            speedL.setBounds(10, statYstart+170, 300, 40);
+            speedL.setVisible(false);
+        }
+        JButton speedB = new JButton("+");{
+            speedB.setFont(Silkscreen.deriveFont(18f));
+            speedB.setForeground(Color.WHITE);
+            speedB.setBounds(statButX+10, statYstart+170, 100, 40);
+            speedB.setBorderPainted(false);
+            speedB.setContentAreaFilled(false);
+            speedB.setFocusPainted(false);
+            speedB.setOpaque(false);
+            speedB.setVisible(false);
+        }
+        JLabel pointsL = new JLabel( "Points:  " + character.extraPoints);{
+            pointsL.setFont(Silkscreen.deriveFont(18f));
+            pointsL.setForeground(Color.WHITE);
+            pointsL.setBounds(10, statYstart+210, 300, 40);
+            pointsL.setVisible(false);
+        }
 
-            doneButton.setIcon(doneButScaledP);
-            doneText.setBounds(midFrameW - ButtonW, 300, ButtonW * 2, ButtonH * 2);
-
+        dmgB.addActionListener(dmgBClicked -> {
+            dmgB.setForeground(Color.gray);
+            dmgB.setBounds(statButX+10, (statYstart+10) + 5, 100, 40);
 
             Timer pressDelay = new Timer(150, pressWait -> {
 
-                // Spring button back up
-                doneButton.setIcon(doneButScaled);
-                doneText.setBounds(midFrameW - ButtonW, 300 - 5, ButtonW * 2, ButtonH * 2);
+                dmgB.setForeground(Color.white);
+                dmgB.setBounds(statButX+10, statYstart+10, 100, 40);
 
-                // Wait before changing screens
                 Timer returnDelay = new Timer(100, returnWait -> {
-
-                    name = nameIn.getText();
-                    playerName.setText(name);
-                    playerName.setVisible(true);
-
-                    this.remove(nameIn);
-                    this.remove(askName);
-                    this.remove(doneButton);
-                    this.remove(doneText);
-
-
-                    skinChanger.setVisible(true);
-                    hairChanger.setVisible(true);
-                    eyeChanger.setVisible(true);
-
-                    this.revalidate();
+                    if (character.addPoint("damage")) {
+                        dmgL.setText("Damage:  " + character.dmg);
+                        pointsL.setText("Points:  " + character.extraPoints);
+                    }
                     this.repaint();
 
+                });
+                returnDelay.setRepeats(false);
+                returnDelay.start();
+            });
+            pressDelay.setRepeats(false);
+            pressDelay.start();
+        });
+        healthB.addActionListener(healthBClicked -> {
+            healthB.setForeground(Color.gray);
+            healthB.setBounds(statButX+10, statYstart+50+5, 100, 40);
+
+            Timer pressDelay = new Timer(150, pressWait -> {
+                healthB.setForeground(Color.white);
+                healthB.setBounds(statButX+10, statYstart+50, 100, 40);
+
+                Timer returnDelay = new Timer(100, returnWait -> {
+                    if (character.addPoint("health")) {
+                        healthL.setText("Health:   " + character.health);
+                        pointsL.setText("Points:  " + character.extraPoints);
+                    }
+                    this.repaint();
                 });
 
                 returnDelay.setRepeats(false);
                 returnDelay.start();
-
             });
 
             pressDelay.setRepeats(false);
             pressDelay.start();
-
         });
+        staminaB.addActionListener(staminaBClicked -> {
+            staminaB.setForeground(Color.gray);
+            staminaB.setBounds(statButX+10, statYstart+90+5, 100, 40);
+
+            Timer pressDelay = new Timer(150, pressWait -> {
+                staminaB.setForeground(Color.white);
+                staminaB.setBounds(statButX+10, statYstart+90, 100, 40);
+
+                Timer returnDelay = new Timer(100, returnWait -> {
+                    if (character.addPoint("stamina")) {
+                        staminaL.setText("Stamina: " + character.stamina);
+                        pointsL.setText("Points:  " + character.extraPoints);
+                    }
+                    this.repaint();
+                });
+
+                returnDelay.setRepeats(false);
+                returnDelay.start();
+            });
+
+            pressDelay.setRepeats(false);
+            pressDelay.start();
+        });
+        manaB.addActionListener(manaBClicked -> {
+            manaB.setForeground(Color.gray);
+            manaB.setBounds(statButX+10, statYstart+130+5, 100, 40);
+
+            Timer pressDelay = new Timer(150, pressWait -> {
+                manaB.setForeground(Color.white);
+                manaB.setBounds(statButX+10, statYstart+130, 100, 40);
+
+                Timer returnDelay = new Timer(100, returnWait -> {
+                    if (character.addPoint("mana")) {
+                        manaL.setText("Mana:     " + character.mana);
+                        pointsL.setText("Points:  " + character.extraPoints);
+                    }
+                    this.repaint();
+                });
+
+                returnDelay.setRepeats(false);
+                returnDelay.start();
+            });
+
+            pressDelay.setRepeats(false);
+            pressDelay.start();
+        });
+        speedB.addActionListener(speedBClicked -> {
+            speedB.setForeground(Color.gray);
+            speedB.setBounds(statButX+10, statYstart+170+5, 100, 40);
+
+            Timer pressDelay = new Timer(150, pressWait -> {
+                speedB.setForeground(Color.white);
+                speedB.setBounds(statButX+10, statYstart+170, 100, 40);
+
+                Timer returnDelay = new Timer(100, returnWait -> {
+                    if (character.addPoint("speed")) {
+                        speedL.setText("Speed:    " + character.speed);
+                        pointsL.setText("Points:  " + character.extraPoints);
+                    }
+                    this.repaint();
+                });
+
+                returnDelay.setRepeats(false);
+                returnDelay.start();
+            });
+
+            pressDelay.setRepeats(false);
+            pressDelay.start();
+        });
+
 
         //BackButton
         BackButton back = new BackButton(this.frame);
@@ -156,6 +322,8 @@ public class CreateCharacter extends  JPanel{
         SaveButton save = new SaveButton(this.frame);
         save.setBounds((frameW - ButtonW * 2) - 50, frameH - 150, ButtonW * 2, ButtonH * 2);
         save.setOpaque(false);
+        save.setVisible(false);
+
         save.setSaveAction(() -> {
 
             try {
@@ -182,11 +350,91 @@ public class CreateCharacter extends  JPanel{
 
         });
 
+        doneButton.addActionListener(e -> {
+
+            doneButton.setIcon(doneButScaledP);
+            doneText.setBounds(midFrameW - ButtonW, 300, ButtonW * 2, ButtonH * 2);
+
+
+            Timer pressDelay = new Timer(150, pressWait -> {
+
+                // Spring button back up
+                doneButton.setIcon(doneButScaled);
+                doneText.setBounds(midFrameW - ButtonW, 300 - 5, ButtonW * 2, ButtonH * 2);
+
+                // Wait before changing screens
+                Timer returnDelay = new Timer(100, returnWait -> {
+
+                    name = nameIn.getText();
+                    playerName.setText(name);
+                    playerName.setVisible(true);
+
+                    save.setVisible(true);
+
+                    this.remove(nameIn);
+                    this.remove(askName);
+                    this.remove(doneButton);
+                    this.remove(doneText);
+
+
+                    skinChanger.setVisible(true);
+                    hairChanger.setVisible(true);
+                    eyeChanger.setVisible(true);
+
+                    dmgL.setVisible(true);
+                    dmgB.setVisible(true);
+
+                    healthL.setVisible(true);
+                    healthB.setVisible(true);
+
+                    staminaL.setVisible(true);
+                    staminaB.setVisible(true);
+
+                    manaL.setVisible(true);
+                    manaB.setVisible(true);
+
+                    speedL.setVisible(true);
+                    speedB.setVisible(true);
+
+                    pointsL.setVisible(true);
+
+                    this.revalidate();
+                    this.repaint();
+
+                });
+
+                returnDelay.setRepeats(false);
+                returnDelay.start();
+
+            });
+
+            pressDelay.setRepeats(false);
+            pressDelay.start();
+
+        });
+
         this.add(askName);
 
         this.add(hairChanger);
         this.add(eyeChanger);
         this.add(skinChanger);
+
+        this.add(dmgL);
+        this.add(dmgB);
+
+        this.add(healthL);
+        this.add(healthB);
+
+        this.add(staminaL);
+        this.add(staminaB);
+
+        this.add(manaL);
+        this.add(manaB);
+
+        this.add(speedL);
+        this.add(speedB);
+
+        this.add(pointsL);
 
         this.add(back);
         this.add(save);
